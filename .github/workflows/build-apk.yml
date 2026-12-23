@@ -13,8 +13,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract project ZIP
-        run: unzip -o BlackCamPro_GitHub_Ready.zip -x ".github/*"
+      - name: Extract project ZIP & Patch GL flag
+        run: |
+          unzip -o BlackCamPro_GitHub_Ready.zip -x ".github/*"
+          sed -i 's/!isReleased\.get()/!this@GlCameraRenderer.isReleased.get()/g' app/src/main/java/com/blackcam/pro/gl/GlCameraRenderer.kt
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
